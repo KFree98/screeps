@@ -10,7 +10,12 @@ var roleBuilder = require('role.builder');
 module.exports.loop = function () {
     roleManager.run();
 
-    for(var name in Game.creeps) {
+    
+}
+var roleManager = {
+    run: function() {
+
+        for(var name in Game.creeps) {
         var creep = Game.creeps[name];
 
         if (creep.ticksToLive < 100) {
@@ -48,13 +53,6 @@ module.exports.loop = function () {
 
 
     }
-}
-var roleManager = {
-    run: function() {
-
-        if (Game.time % 5 !== 0) {
-            return; // Exit if not the time to run
-        }
 
         for(var name in Memory.creeps) {
             if(!Game.creeps[name]) {
@@ -64,7 +62,7 @@ var roleManager = {
         }
 
         var roles = [
-            {name: 'harvester', target: 5, priority: 1, body: [WORK, CARRY, MOVE]},
+            {name: 'harvester', target: 2, priority: 1, body: [WORK, CARRY, MOVE]},
             {name: 'upgrader',  target: 2, priority: 2, body: [WORK, CARRY, MOVE]},
             {name: 'builder' ,  target: 2, priority: 6, body: [WORK, CARRY, MOVE]},
             // {name: 'reaper'  ,  target: 1, priority: 3, body: [CARRY, MOVE]},
@@ -80,23 +78,22 @@ var roleManager = {
         var spawn = Game.spawns['Spawn1']; // Change 'spawn1' to your spawn name
         var totalEnergy = spawn.room.energyAvailable;
 
-        for (var i in roles) {
-            var role = roles[i];
-            var creepsInRole = i.filter(Game.creeps, (creep) => creep.memory.role == role.name);
+        for (const role of roles) {
+    const creepsInRole = _.filter(Game.creeps, c => c.memory.role === role.name);
 
-            if (creepsInRole.length < role.target) {
-                var newName = role.name + Game.time;
-
-                if (totalEnergy >= i.sum(role.body, part => BODYPARTCOST[part])) {
-                    console.log('Spawning new ' + role.name + ': ' + newName);
-                    spawn.spawnCreep(role.body, newName, { memory: { role: role.name } });
-                    return;  // Exit the loop to wait for the next spawning turn after a creep is spawned
-                } else {
-                    console.log('Not enough energy to spawn ' + role.name + ' : ' + totalEnergy + '/' + i.sum(role.body, part => BODYPART_COST[part]));
-                    return;
-                }
-            }
+    if (creepsInRole.length < role.target) {
+        const cost = _.sum(role.body, p => BODYPART_COST[p]);
+        if (totalEnergy >= cost) {
+            const newName = `${role.name}${Game.time}`;
+            console.log('Spawning new ' + role.name + ': ' + newName);
+            spawn.spawnCreep(role.body, newName, { memory: { role: role.name } });
+        } else {
+            console.log(`Not enough energy for ${role.name}: ${spawn.room.energyAvailable}/${cost}`);
         }
+        break; // wait for next tick after attempting a spawn
+    }
+}
+
     }
 };
 
