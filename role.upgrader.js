@@ -3,6 +3,21 @@ var roleUpgrader = {
     /** @param {Creep} creep **/
     run: function(creep) {
 
+        // Assign source if not set
+            if (!creep.memory.sourceId) {
+                const sources = creep.room.find(FIND_SOURCES);
+                // Simple hash of the creep's name
+                let hash = 0;
+                for (let i = 0; i < creep.name.length; i++) {
+                    hash += creep.name.charCodeAt(i);
+                }
+                const index = hash % sources.length;
+                creep.memory.sourceId = sources[index].id;
+            }
+
+        // Always use the remembered source:
+        const source = Game.getObjectById(creep.memory.sourceId);
+
         if(creep.memory.upgrading && creep.store[RESOURCE_ENERGY] == 0) {
             creep.memory.upgrading = false;
             creep.say('🔄 harvest');
@@ -18,9 +33,9 @@ var roleUpgrader = {
             }
         }
         else {
-            var sources = creep.room.find(FIND_SOURCES);
-            if(creep.harvest(sources[0]) == ERR_NOT_IN_RANGE) {
-                creep.moveTo(sources[0], {visualizePathStyle: {stroke: '#ffaa00'}});
+            
+            if(creep.harvest(source) == ERR_NOT_IN_RANGE) {
+                creep.moveTo(source, {visualizePathStyle: {stroke: '#ffaa00'}});
             }
         }
     }

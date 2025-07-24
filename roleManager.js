@@ -20,14 +20,14 @@ var roleManager = {
 
         if (creep.ticksToLive < 100) {
             creep.say('VALHALLA!!');
-        const spawn = Game.spawns['spawn1'];
+        const spawn = Game.spawns['Spawn1'];
             if (spawn.recycleCreep(creep) === ERR_NOT_IN_RANGE) {
 
                 creep.moveTo(spawn);
             }
         }else
         {
-            if(creep.memory.role == 'harvester') {
+        if(creep.memory.role == 'harvester' || creep.memory.role == 'big_harvester') {
             roleHarvester.run(creep);
         }
         if(creep.memory.role == 'upgrader') {
@@ -62,9 +62,10 @@ var roleManager = {
         }
 
         var roles = [
-            {name: 'harvester', target: 2, priority: 1, body: [WORK, CARRY, MOVE]},
-            {name: 'upgrader',  target: 2, priority: 2, body: [WORK, CARRY, MOVE]},
-            {name: 'builder' ,  target: 2, priority: 6, body: [WORK, CARRY, MOVE]},
+            {name: 'harvester', display: 'harvester', target: 2, priority: 1, body: [WORK, CARRY, MOVE]},
+            {name: 'big_harvester', display: 'big harvester',target: 3, priority:2, body: [WORK,WORK,CARRY,CARRY,CARRY,MOVE,MOVE,MOVE,MOVE]},
+            {name: 'upgrader',  display: 'upgrader',target: 2, priority: 3, body: [WORK, CARRY, MOVE]},
+            {name: 'builder' ,  display: 'builder',target: 3, priority: 4, body: [WORK, CARRY, MOVE]},
             // {name: 'reaper'  ,  target: 1, priority: 3, body: [CARRY, MOVE]},
             // {name: 'war'     ,  target: 0, priority: 4, body: [TOUGH,TOUGH,TOUGH,TOUGH,TOUGH,ATTACK,ATTACK,MOVE,MOVE,MOVE,MOVE]},
             // {name: 'heal'    ,  target: 0, priority: 5, body: [TOUGH, TOUGH, HEAL, MOVE, MOVE, MOVE]},
@@ -75,23 +76,24 @@ var roleManager = {
 
         roles.sort((a, b) => a.priority - b.priority);
 
-        var spawn = Game.spawns['Spawn1']; // Change 'spawn1' to your spawn name
+        var spawn = Game.spawns['Spawn1']; // Change 'Spawn1' to your spawn name
         var totalEnergy = spawn.room.energyAvailable;
 
         for (const role of roles) {
-    const creepsInRole = _.filter(Game.creeps, c => c.memory.role === role.name);
 
-    if (creepsInRole.length < role.target) {
-        const cost = _.sum(role.body, p => BODYPART_COST[p]);
-        if (totalEnergy >= cost) {
-            const newName = `${role.name}${Game.time}`;
-            console.log('Spawning new ' + role.name + ': ' + newName);
-            spawn.spawnCreep(role.body, newName, { memory: { role: role.name } });
-        } else {
-            console.log(`Not enough energy for ${role.name}: ${spawn.room.energyAvailable}/${cost}`);
+        const creepsInRole = _.filter(Game.creeps, creeps => creeps.memory.role === role.name);
+
+        if (creepsInRole.length < role.target) {
+            const cost = _.sum(role.body, p => BODYPART_COST[p]);
+            if (totalEnergy >= cost) {
+                const newName = `${role.display}${Game.time}`;
+                console.log('Spawning new ' + role.name + ': ' + newName);
+                spawn.spawnCreep(role.body, newName, { memory: { role: role.name } });
+            } else {
+                console.log(`Not enough energy for ${role.name}: ${spawn.room.energyAvailable}/${cost}`);
+            }
+            break; // wait for next tick after attempting a spawn
         }
-        break; // wait for next tick after attempting a spawn
-    }
 }
 
     }
