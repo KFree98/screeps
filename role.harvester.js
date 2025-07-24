@@ -21,6 +21,12 @@ var roleHarvester = {
                     creep.moveTo(targets[0], {visualizePathStyle: {stroke: '#ffffff'}});
                 }
             }
+            else{
+                creep.say('Switching jobs');
+                creep.memory.role = 'builder'; 
+                
+                        
+            }
         }
     }
 };
