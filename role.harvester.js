@@ -30,9 +30,14 @@ var roleHarvester = {
                     s.structureType === STRUCTURE_CONTAINER &&
                     s.store.getFreeCapacity(RESOURCE_ENERGY) > 0
             });
+            const towers = creep.room.find(FIND_STRUCTURES, {
+                filter: (s) =>
+                    s.structureType === STRUCTURE_TOWER &&
+                    s.store.getFreeCapacity(RESOURCE_ENERGY) > 0
+            });
 
             // Build prioritized list
-            const targets = [...spawns, ...extensions, ...containers];
+            const targets = [...spawns, ...extensions, ...containers, ...towers];
 
             if (targets.length > 0) {
                 // Use the first target (highest priority)

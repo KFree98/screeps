@@ -9,34 +9,79 @@ var roleBuilder = {
         }
         if (!creep.memory.building && creep.store.getFreeCapacity() == 0) {
             creep.memory.building = true;
-            creep.say('Overtime!');
+            creep.say('Building');
         }
 
         if (creep.memory.building) {
-            // Prioritize repairing structures that are below 50% health
-            const repairTargets = creep.room.find(FIND_STRUCTURES, {
-                filter: structure =>
-                    structure.hits < structure.hitsMax * 0.5
-            });
+            // Check if it has a job in memory
+            if(!creep.memory.job){
 
-            if (repairTargets.length > 0) {
-                // Repair the one with the lowest hit points
-                repairTargets.sort((a, b) => a.hits - b.hits);
-                if (creep.repair(repairTargets[0]) == ERR_NOT_IN_RANGE) {
-                    creep.moveTo(repairTargets[0], { visualizePathStyle: { stroke: '#ffaa00' } });
-                }
-            } else {
-                // Otherwise, build as usual
-                var buildTargets = creep.room.find(FIND_CONSTRUCTION_SITES);
-                if (buildTargets.length) {
-                    if (creep.build(buildTargets[0]) == ERR_NOT_IN_RANGE) {
-                        creep.moveTo(buildTargets[0], { visualizePathStyle: { stroke: '#ffffff' } });
-                    }
+                if(Memory.BuildQueue.length > 0){
+                    const newJob = Memory.BuildQueue.shift();
+                    creep.memory.job = newJob;
+                } else {
+                    return;
                 }
             }
+
+            
+
+            const job = creep.memory.job;
+            console.log("Creep: ", creep.name, " Going to job: ", job.id);
+
+            // Repair job
+            if(job.job === 'r'){
+                console.log("Repair job");
+                const structure = Game.getObjectById(job.id);
+                let maxHits;
+                console.log("hits: ", structure.hits,"hits max: ", structure.hitsMax)
+
+                if(structure.structureType == 'STRUCTURE_WALL'){
+                    maxHits = 1000000;
+                    console.log("repair was wall..");
+                }
+                else {
+                    maxHits = structure.hitsMax;
+                }
+
+                if(structure.hits < maxHits){
+                    if (creep.repair(structure) == ERR_NOT_IN_RANGE) {
+                        creep.moveTo(structure, { visualizePathStyle: { stroke: '#ffaa00' } });
+                    }
+                    
+                } else {
+                    // Repair job is done
+                    delete creep.memory.job;
+                    console.log("Completed job: ", job.id);
+                }
+
+                
+            }
+
+            // Build job
+            if(job.job === 'b'){
+                console.log("Build Job");
+                const structure = Game.getObjectById(job.id);
+
+                if(structure.progress < structure.progressTotal){
+                    if (creep.build(structure) == ERR_NOT_IN_RANGE) {
+                        creep.moveTo(structure, { visualizePathStyle: { stroke: '#ffffff' } });
+                    // Build job is done
+                    
+                    
+                    } else {
+                        delete creep.memory.job;
+                        console.log("Completed job: ", job.id);
+                    }
+                }
+                
+            }
+
+
         } else {
             // Use the helper to get energy (container first, then source)
             energyHelper.useClosestStoredEnergyFirst(creep);
+            creep.memory.building = false;
         }
     }
 };

@@ -1,8 +1,6 @@
-module.exports.loop = function () {
-    energyHelper.useClosestStoredEnergyFirst(creep);
-}
 
-var energyHelper = {
+
+const energyHelper = {
 
     useClosestStoredEnergyFirst: function(creep) {
     // Only pick up energy if not building
@@ -32,16 +30,16 @@ var energyHelper = {
             filter: (source) => source.energy > 0
         });
         const source = creep.pos.findClosestByPath(sources);
-        if (source) {
-            creep.memory.sourceId = source.id;
-            if (creep.harvest(source) === ERR_NOT_IN_RANGE) {
-                creep.moveTo(source, { visualizePathStyle: { stroke: '#ffaa00' } });
+            if (source) {
+                creep.memory.sourceId = source.id;
+                if (creep.harvest(source) === ERR_NOT_IN_RANGE) {
+                    creep.moveTo(source, { visualizePathStyle: { stroke: '#ffaa00' } });
+                }
+                return true; // Exit after attempting to harvest
             }
-            return true; // Exit after attempting to harvest
         }
+        return false;
     }
-    return false;
-}
 
 };
 
