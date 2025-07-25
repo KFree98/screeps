@@ -12,12 +12,26 @@ var roleBuilder = {
             creep.say('Overtime!');
         }
 
-        // If in building mode, build!
         if (creep.memory.building) {
-            var targets = creep.room.find(FIND_CONSTRUCTION_SITES);
-            if (targets.length) {
-                if (creep.build(targets[0]) == ERR_NOT_IN_RANGE) {
-                    creep.moveTo(targets[0], { visualizePathStyle: { stroke: '#ffffff' } });
+            // Prioritize repairing structures that are below 50% health
+            const repairTargets = creep.room.find(FIND_STRUCTURES, {
+                filter: structure =>
+                    structure.hits < structure.hitsMax * 0.5
+            });
+
+            if (repairTargets.length > 0) {
+                // Repair the one with the lowest hit points
+                repairTargets.sort((a, b) => a.hits - b.hits);
+                if (creep.repair(repairTargets[0]) == ERR_NOT_IN_RANGE) {
+                    creep.moveTo(repairTargets[0], { visualizePathStyle: { stroke: '#ffaa00' } });
+                }
+            } else {
+                // Otherwise, build as usual
+                var buildTargets = creep.room.find(FIND_CONSTRUCTION_SITES);
+                if (buildTargets.length) {
+                    if (creep.build(buildTargets[0]) == ERR_NOT_IN_RANGE) {
+                        creep.moveTo(buildTargets[0], { visualizePathStyle: { stroke: '#ffffff' } });
+                    }
                 }
             }
         } else {

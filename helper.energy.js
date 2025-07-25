@@ -1,27 +1,8 @@
 module.exports.loop = function () {
-    energyHelper.balance();
     energyHelper.useClosestStoredEnergyFirst(creep);
 }
 
 var energyHelper = {
-
-    balance: function() {
-
-        // do every room
-        for (const roomName in Game.rooms) {
-            const room = Game.rooms[roomName];
-            const sources = room.find(FIND_SOURCES);
-            
-            // Get all creeps
-            const creeps = _.filter(Game.creeps, creeps => creeps.memory.role === 'harvester');
-
-            // Evenly assign creeps to sources
-            for (let i = 0; i < creeps.length; i++) {
-                const source = sources[i % sources.length];
-                creeps[i].memory.sourceId = source.id;
-            }
-        } 
-    },
 
     useClosestStoredEnergyFirst: function(creep) {
     // Only pick up energy if not building
