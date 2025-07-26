@@ -1,6 +1,7 @@
 let roleHarvester = require('role.harvester');
 let roleUpgrader = require('role.upgrader');
 let roleBuilder = require('role.builder');
+let roleTower = require('role.tower');
 // let roleManager = require('role.manager');
 // let roleWar     = require('role.war');
 // let roleHeal    = require('role.heal');
@@ -8,13 +9,15 @@ let roleBuilder = require('role.builder');
 let roleReaper  = require('role.reaper');
 
 
-let roleManager = {
-    run: function() {
+let roleManager = 
+{
+  run: function() 
+  {
         
-        for(let name in Game.creeps) {
+        for(let name in Game.creeps){
             let creep = Game.creeps[name];
 
-            if (creep.ticksToLive < 100) {
+            if (creep.ticksToLive < 100){
                 creep.say('WITNESS ME!!');
                 const spawn = Game.spawns['Spawn1'];
                 if (spawn.recycleCreep(creep) === ERR_NOT_IN_RANGE) {
@@ -58,30 +61,36 @@ let roleManager = {
 
 
         }   
-
+        for(let room of Object.values(Game.rooms)){
+            const towers = room.find(FIND_MY_STRUCTURES, { filter: { structureType: STRUCTURE_TOWER } });
+            for(let tower of towers) {
+                roleTower.run(tower);
+            }
+        }
+        
             
             
-    },
+  },
 
     spawn: function(){
         for(let name in Memory.creeps) {
                 if(!Game.creeps[name]) {
-                    console.log('Farwell brave warrior:', name);
                     delete Memory.creeps[name];
                 }
-            }
+        }
 
             let roles = [
-                {name: 'harvester', display: 'harvester', target: 1, priority: 1, body: [WORK, CARRY, MOVE]},
-                {name: 'big_harvester', display: 'big harvester',target: 6, priority:3, body: [WORK,WORK,WORK,CARRY,CARRY,CARRY,MOVE,MOVE]},
-                {name: 'upgrader',  display: 'upgrader',target: 4, priority: 4, body: [WORK, CARRY, MOVE]},
-                {name: 'builder' ,  display: 'builder',target: 1, priority: 5, body: [WORK, CARRY,CARRY,MOVE,MOVE]},
-                {name: 'big_builder', display: 'big builder',target: 6, priority:6, body: [WORK,WORK,WORK,CARRY,CARRY,MOVE,MOVE,MOVE]},
-                {name: 'reaper'  ,  display: 'reaper',target: 1, priority: 2, body: [CARRY, CARRY, MOVE, MOVE, MOVE]},
+                {name: 'harvester',     display: 'harvester',       target: 1,  priority: 1,    body: [WORK, CARRY, MOVE]},
+                {name: 'big_harvester', display: 'big harvester',   target: 6,  priority:3,     body: [WORK,WORK,WORK,CARRY,CARRY,CARRY,MOVE,MOVE,MOVE,MOVE]},
+                {name: 'upgrader',      display: 'upgrader',        target: 2,  priority: 4,    body: [WORK,WORK,CARRY,MOVE]},
+                {name: 'builder' ,      display: 'builder',         target: 1,  priority: 5,    body: [WORK, CARRY,CARRY,MOVE,MOVE]},
+                {name: 'big_builder',   display: 'big builder',     target: 2,  priority:6,     body: [WORK,WORK,WORK,CARRY,CARRY,MOVE,MOVE,MOVE]},
+                {name: 'reaper'  ,      display: 'reaper',          target: 1,  priority: 2,    body: [CARRY, CARRY, MOVE, MOVE, MOVE]},
+                // {name: 'long_harvest' , target: 0, priority: 7, body: [WORK,WORK,CARRY,CARRY,CARRY,CARRY,CARRY,CARRY,CARRY,CARRY,CARRY,CARRY,CARRY,CARRY,MOVE,MOVE,MOVE,MOVE,MOVE,MOVE,MOVE,MOVE,MOVE,MOVE]},
                 // {name: 'war'     ,  target: 0, priority: 4, body: [TOUGH,TOUGH,TOUGH,TOUGH,TOUGH,ATTACK,ATTACK,MOVE,MOVE,MOVE,MOVE]},
                 // {name: 'heal'    ,  target: 0, priority: 5, body: [TOUGH, TOUGH, HEAL, MOVE, MOVE, MOVE]},
                 // {name: 'claimer' ,  target: 0, priority: 7, body: [CLAIM, MOVE]},
-                // {name: 'long_harvest' , target: 0, priority: 6, body: [WORK,CARRY,CARRY,CARRY,MOVE,MOVE,MOVE,MOVE,MOVE,MOVE]},
+                
                 // Add more roles as needed
             ];
 

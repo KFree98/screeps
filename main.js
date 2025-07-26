@@ -14,7 +14,7 @@ module.exports.loop = function () {
         roleManager.spawn();    
     }
 
-    if (Game.time % 5 === 0){
+    if (Game.time % 10 === 0){
         console.log("Repair Helper");
         repairHelper.run();
     }

@@ -21,6 +21,7 @@ var roleReaper = {
                 structure.store.getFreeCapacity(RESOURCE_ENERGY) > 0
             )
         });
+        
 
         // 1. Collect dropped energy or tombstone energy
         if (hasFreeCapacity && (droppedEnergy || tombstone)) {

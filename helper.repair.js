@@ -19,11 +19,10 @@ const repairHelper ={
             }
         }
 
-        console.log("Current targets count: ", currentTargets.length);
-
         // Generate a new list of targets and ignore repair targets currently in a creeps memory so they don't get requeued
             // Get a list of build sites
             const constructionSites = Object.values(Game.constructionSites);
+            
             let rankedConstruction = [];
             
             for(let target of constructionSites){
@@ -61,8 +60,6 @@ const repairHelper ={
                 }
 
             }
-
-            console.log("Length of ranked construction", rankedConstruction.length);
 
             let rankedRepairTargets = [];
 
@@ -103,8 +100,6 @@ const repairHelper ={
                 
                 
             }
-
-            console.log("Ranked repair list length: ", rankedRepairTargets.length);
 
             rankedConstruction.sort((a, b) => a.rank - b.rank);
             rankedRepairTargets.sort((a, b) => a.rank - b.rank);
