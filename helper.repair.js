@@ -4,7 +4,6 @@ const repairHelper ={
     run: function() {
         // Create a global list of repair targets if it doesn't exist yet.
         if(!Memory.BuildQueue){
-            console.log("No build queue, creating one");
             Memory.BuildQueue = [];
         }
 
@@ -64,7 +63,6 @@ const repairHelper ={
             let rankedRepairTargets = [];
 
             for(let room of Object.values(Game.rooms)){
-                console.log("Room name: ", room.name);
                 let roomsTargets = room.find(FIND_STRUCTURES, {
                     filter: structure =>
                         structure.hits < structure.hitsMax * 0.5
@@ -75,13 +73,13 @@ const repairHelper ={
                     case 'STRUCTURE_EXTENSION':
                         rankedRepairTargets.push({rank: 1, job: 'r', struct: target.structureType, id: target.id})
                         break;
-                    case 'STRUCTURE_STORAGE':
+                    case 'STRUCTURE_RAMPART':
                         rankedRepairTargets.push({rank: 2, job: 'r', struct: target.structureType, id: target.id})
                         break;
                     case 'STRUCTURE_CONTAINER':
                         rankedRepairTargets.push({rank: 3, job: 'r', struct: target.structureType, id: target.id})
                         break;
-                    case 'STRUCTURE_RAMPART':
+                    case 'STRUCTURE_STORAGE':
                         rankedRepairTargets.push({rank: 4, job: 'r', struct: target.structureType, id: target.id})
                         break;
                     case 'STRUCTURE_TOWER':

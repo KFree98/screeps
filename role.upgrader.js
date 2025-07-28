@@ -19,7 +19,6 @@ const roleUpgrader = {
             }
         }
         else {
-            
             energyHelper.useClosestStoredEnergyFirst(creep);
         }
     }

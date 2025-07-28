@@ -1,21 +1,16 @@
 
-var roleManager = require('roleManager');
-var repairHelper = require('helper.repair');
+const roleManager = require('roleManager');
+const repairHelper = require('helper.repair');
 
 module.exports.loop = function () {
 
-    if (Game.time % 1 === 0) {
-        console.log("Role Manager");
-        roleManager.run();
-    }
+    roleManager.run();
 
     if (Game.time % 10 === 0){
-        console.log("Spawning");
         roleManager.spawn();    
     }
 
-    if (Game.time % 10 === 0){
-        console.log("Repair Helper");
+    if (Game.time % 60 === 0){
         repairHelper.run();
     }
     

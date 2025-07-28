@@ -1,4 +1,4 @@
-var roleReaper = {
+const roleReaper = {
     /** @param {Creep} creep */
     run: function(creep) {
         const hasFreeCapacity = creep.store.getFreeCapacity(RESOURCE_ENERGY) > 0;

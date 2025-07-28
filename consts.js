@@ -1,0 +1,6 @@
+const CONST = {
+  WALL_MAX_HITS: 1000000,
+  RAMPART_MAX_HITS: 1000000,
+}
+
+module.exports = CONST
