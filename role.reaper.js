@@ -52,7 +52,7 @@ const roleReaper = {
         }
 
         // 3. No energy to collect, nothing to deposit? Go idle at flag.
-        const flag = Game.flags['reaper'];
+        const flag = Game.flags[creep.room.name + '-reaper'];
         if (flag) {
             creep.moveTo(flag, { visualizePathStyle: { stroke: '#00ff00' } });
         }

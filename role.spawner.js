@@ -15,9 +15,7 @@ const roleSpawner = {
           const res = creep.withdraw(target, RESOURCE_ENERGY);
           if (res === ERR_NOT_IN_RANGE) {
             creep.moveTo(target, { visualizePathStyle: { stroke: '#ffaa00' } });
-          } else if (res !== OK) {
-            console.log(`[${creep.name}] withdraw failed:`, res, target.id);
-          }
+          } 
         } else {
           // No path found: move toward first as a fallback
           creep.moveTo(containers[0], { visualizePathStyle: { stroke: '#ffaa00' } });
@@ -34,9 +32,10 @@ const roleSpawner = {
       // --- DEPOSIT ENERGY ---
 if (creep.store[RESOURCE_ENERGY] === 0) return; // safety
 
-const spawns = creep.room.find(FIND_STRUCTURES, {
+const spawnEnergy = creep.room.find(FIND_STRUCTURES, {
   filter: s =>
-    s.structureType === STRUCTURE_SPAWN &&
+    (s.structureType === STRUCTURE_SPAWN || 
+    s.structureType === STRUCTURE_EXTENSION) &&
     s.store.getFreeCapacity(RESOURCE_ENERGY) > 0
 });
 
@@ -46,13 +45,7 @@ const extensions = creep.room.find(FIND_STRUCTURES, {
     s.store.getFreeCapacity(RESOURCE_ENERGY) > 0
 });
 
-// Prioritize spawns, then extensions
-let target = null;
-if (spawns.length) {
-  target = creep.pos.findClosestByPath(spawns) || spawns[0];
-} else if (extensions.length) {
-  target = creep.pos.findClosestByPath(extensions) || extensions[0];
-}
+  let target = creep.pos.findClosestByPath(spawnEnergy);
 
 if (target) {
   const res = creep.transfer(target, RESOURCE_ENERGY);

@@ -1,6 +1,21 @@
 const roleHarvester = {
     /** @param {Creep} creep **/
     run: function(creep) {
+
+        let prev = 0
+        if(creep.memory.prevCarry){
+          prev = creep.memory.prevCarry; 
+        }
+                                     // last‑tick value
+        const now  = creep.store[RESOURCE_ENERGY];
+        if (now < prev) {                                                      // energy went out
+          const moved = prev - now;
+          creep.memory.transferred = (creep.memory.transferred || 0) + moved;
+          // optional debug
+        //   console.log(`[${creep.name}] delivered ${moved}, total ${creep.memory.transferred} profit ${(creep.memory.transferred - creep.memory.buildCost)}`);
+        }
+        creep.memory.prevCarry = now; 
+
         // Go mine energy if needed
         if(creep.store.getFreeCapacity() > 0) {
             const source = creep.pos.findClosestByPath(FIND_SOURCES, {
@@ -10,7 +25,7 @@ const roleHarvester = {
             });
 
             if(creep.harvest(source) == ERR_NOT_IN_RANGE) {
-                creep.moveTo(source, {visualizePathStyle: {stroke: '#ffaa00'}});
+                creep.moveTo(source, { visualizePathStyle: {stroke: '#ffaa00'}});
             }
         } 
         else {
@@ -43,26 +58,16 @@ const roleHarvester = {
             if(containers.length > 0){
                if (containerTargets.length > 0) {
                 // Use the first target (highest priority)
-                if (creep.transfer(containerTargets[0], RESOURCE_ENERGY) === ERR_NOT_IN_RANGE) {
-                    creep.moveTo(containerTargets[0], { visualizePathStyle: { stroke: '#ffaa00' } });
-                }
-                }
-                if(containerTargets.length > 0) {
-                    if(creep.transfer(containerTargets[0], RESOURCE_ENERGY) == ERR_NOT_IN_RANGE) {
-                        creep.moveTo(containerTargets[0], {visualizePathStyle: {stroke: '#ffffff'}});
+                    if (creep.transfer(containerTargets[0], RESOURCE_ENERGY) === ERR_NOT_IN_RANGE) {
+                        creep.moveTo(containerTargets[0], { visualizePathStyle: { stroke: '#ffaa00' } });
                     }
                 } 
             }
             else {
                 if (noContainerTargets.length > 0) {
-                // Use the first target (highest priority)
+                    // Use the first target (highest priority)
                     if (creep.transfer(noContainerTargets[0], RESOURCE_ENERGY) === ERR_NOT_IN_RANGE) {
                         creep.moveTo(noContainerTargets[0], { visualizePathStyle: { stroke: '#ffaa00' } });
-                    }
-                }
-                if(noContainerTargets.length > 0) {
-                    if(creep.transfer(noContainerTargets[0], RESOURCE_ENERGY) == ERR_NOT_IN_RANGE) {
-                        creep.moveTo(noContainerTargets[0], {visualizePathStyle: {stroke: '#ffffff'}});
                     }
                 }
             }

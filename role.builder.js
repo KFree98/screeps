@@ -18,10 +18,14 @@ const roleBuilder = {
                     const newJob = Memory.BuildQueue.shift();
                     creep.memory.job = newJob;
                 } else {
-                    return;
+                    const flag = Game.flags['builder'];
+                        if (flag) {
+                            creep.moveTo(flag, { visualizePathStyle: { stroke: '#00ff00' } });
+                        }
                 }
             }
-            const job = creep.memory.job;
+            else {
+                const job = creep.memory.job;
             // Repair job
             if(job.job === 'r'){
                 const structure = Game.getObjectById(job.id);
@@ -73,6 +77,8 @@ const roleBuilder = {
                     delete creep.memory.job;
                 }
             }
+            }
+            
         } else {
             // Use the helper to get energy (container first, then source)
             energyHelper.useClosestStoredEnergyFirst(creep);

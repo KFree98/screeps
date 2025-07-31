@@ -11,19 +11,11 @@ module.exports = {
     }
 
     if (creep.memory.loading) {
-      // ----- get energy -----
-      const room = creep.room;
-
-      /** choose best energy source */
-      const storage = room.storage && room.storage.store[RESOURCE_ENERGY] > 0 ? room.storage : null;
-      const terminal = room.terminal && room.terminal.store[RESOURCE_ENERGY] > 0 ? room.terminal : null;
 
       let src =
-        storage ||
-        terminal ||
         creep.pos.findClosestByPath(FIND_STRUCTURES, {
           filter: s =>
-            (s.structureType === STRUCTURE_CONTAINER || s.structureType === STRUCTURE_LINK) &&
+            (s.structureType === STRUCTURE_CONTAINER || s.structureType === STRUCTURE_STORAGE || s.structureType === STRUCTURE_LINK) &&
             s.store &&
             s.store[RESOURCE_ENERGY] > 0
         });
@@ -64,9 +56,9 @@ module.exports = {
     }
 
     // nothing to fill: park near storage to be out of the way
-    const park = creep.room.storage || creep.pos.findClosestByPath(FIND_MY_SPAWNS);
-    if (park && !creep.pos.inRangeTo(park, 2)) {
-      creep.moveTo(park, { reusePath: 20, visualizePathStyle: { stroke: '#555555' } });
-    }
+    const flag = Game.flags['loader'];
+        if (flag) {
+            creep.moveTo(flag, { visualizePathStyle: { stroke: '#00ff00' } });
+        }
   }
 };

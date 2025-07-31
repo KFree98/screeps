@@ -28,7 +28,7 @@ const repairHelper ={
                 
                 switch(target.structureType) {
                     case 'STRUCTURE_EXTENSION':
-                        rankedConstruction.push({rank: 1, job: 'b', struct: target.structureType, id: target.id})
+                        rankedConstruction.push({rank: 5, job: 'b', struct: target.structureType, id: target.id})
                         break;
                     case 'STRUCTURE_STORAGE':
                         rankedConstruction.push({rank: 2, job: 'b', struct: target.structureType, id: target.id})
@@ -37,10 +37,10 @@ const repairHelper ={
                         rankedConstruction.push({rank: 3, job: 'b', struct: target.structureType, id: target.id})
                         break;
                     case 'STRUCTURE_SPAWN':
-                        rankedConstruction.push({rank: 4, job: 'b', struct: target.structureType, id: target.id})
+                        rankedConstruction.push({rank: 1, job: 'b', struct: target.structureType, id: target.id})
                         break;
                     case 'STRUCTURE_TOWER':
-                        rankedConstruction.push({rank: 5, job: 'b', struct: target.structureType, id: target.id})
+                        rankedConstruction.push({rank: 4, job: 'b', struct: target.structureType, id: target.id})
                         break;
                     case 'STRUCTURE_RAMPART':
                         rankedConstruction.push({rank: 6, job: 'b', struct: target.structureType, id: target.id})
