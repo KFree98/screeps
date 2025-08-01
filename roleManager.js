@@ -87,10 +87,9 @@ let roleManager =
         
         let livingCreeps = 0;
 
-        const homeCreeps = Object.values(Game.creeps)
-        .filter(creep => creep.memory.homeRoom === RoomName); 
+        
 
-        for(let name in homeCreeps) {
+        for(let name in Memory.creeps) {
                 if(!Game.creeps[name]) {
                     delete Memory.creeps[name];
                 }
@@ -109,7 +108,7 @@ let roleManager =
         }
         // console.log("Dynamic remote harvester target: ", remoteHarvesterTarget);
 
-        // console.log("Total Creeps: ", livingCreeps);
+        console.log("Total Creeps: ", livingCreeps);
             let roles = [
                 {name: 'harvester',     display: 'harvester',       target: 1,                      priority: 1,    renews: false,      body: [WORK, CARRY, MOVE]},
                 {name: 'spawner',       display: 'Spawner',         target: 2,                      priority: 2,    renews: false,      body: [WORK, CARRY, MOVE]},
@@ -133,7 +132,7 @@ let roleManager =
             roles.sort((a, b) => a.priority - b.priority);
 
             let spawn = energyHelper.getSpawn(RoomName);
-            console.log("Spawner for room: ", RoomName, " - ", spawn);
+            // console.log("Spawner for room: ", RoomName, " - ", spawn);
             let totalEnergy = spawn.room.energyAvailable;
 
             // Maintain scouts
